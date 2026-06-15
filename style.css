@@ -1,0 +1,187 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #f8f9fa;
+  --surface:    #ffffff;
+  --border:     #e2e6ea;
+  --accent:     #2563eb;
+  --accent-light: #eff6ff;
+  --text:       #1a1a2e;
+  --muted:      #6b7280;
+  --radius:     8px;
+  --shadow:     0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ── Header ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+header h1 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+header p  { font-size: .85rem; color: var(--muted); margin-top: .15rem; }
+
+/* ── Main layout ── */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+/* ── Semester tabs ── */
+.tabs {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+.tab-btn {
+  padding: .45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s ease;
+  white-space: nowrap;
+}
+.tab-btn:hover  { border-color: var(--accent); color: var(--accent); }
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Course list ── */
+.course-list { display: flex; flex-direction: column; gap: .75rem; }
+
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.course-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  gap: 1rem;
+  transition: background .1s;
+}
+.course-header:hover { background: var(--accent-light); }
+
+.course-meta { display: flex; flex-direction: column; gap: .1rem; }
+.course-code { font-size: .75rem; font-weight: 600; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+.course-name { font-size: .95rem; font-weight: 600; }
+
+.chevron {
+  width: 20px; height: 20px;
+  color: var(--muted);
+  transition: transform .2s ease;
+  flex-shrink: 0;
+}
+.course-card.open .chevron { transform: rotate(180deg); }
+
+/* ── Files panel ── */
+.files-panel {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: .75rem 1.25rem 1rem;
+  background: var(--bg);
+}
+.course-card.open .files-panel { display: block; }
+
+.files-panel ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.files-panel li a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem .75rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: .875rem;
+  color: var(--text);
+  transition: background .1s;
+}
+.files-panel li a:hover { background: var(--accent-light); color: var(--accent); }
+
+.file-icon {
+  width: 18px; height: 18px;
+  flex-shrink: 0;
+}
+.file-icon.pdf   { color: #dc2626; }
+.file-icon.image { color: #059669; }
+
+/* ── Empty state ── */
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ── Lightbox ── */
+#lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.8);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+#lightbox.open { display: flex; }
+#lightbox img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0,0,0,.4);
+}
+#lightbox-close {
+  position: fixed;
+  top: 1rem; right: 1rem;
+  background: rgba(255,255,255,.15);
+  border: none;
+  color: #fff;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+#lightbox-close:hover { background: rgba(255,255,255,.3); }
+
+@media (max-width: 600px) {
+  header h1 { font-size: 1rem; }
+  .tab-btn  { font-size: .8rem; padding: .4rem .85rem; }
+}
